@@ -1,6 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() => runApp(const TradeApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+  const supabasePublishableKey =
+      String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+
+  if (supabaseUrl.isEmpty || supabasePublishableKey.isEmpty) {
+    throw StateError(
+      'Pass SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY when launching Trade.',
+    );
+  }
+
+  await Supabase.initialize(
+    url: supabaseUrl,
+    publishableKey: supabasePublishableKey,
+  );
+
+  runApp(const TradeApp());
+}
 
 class TradeApp extends StatelessWidget {
   const TradeApp({super.key});
@@ -52,12 +72,23 @@ class _TradeHomeState extends State<TradeHome> {
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: (index) {
-          setState(() => _selectedIndex = index);
+          setState(() {
+            _selectedIndex = index;
+          });
         },
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.inventory_2_outlined), label: 'Listings'),
-          NavigationDestination(icon: Icon(Icons.swap_horiz), label: 'Matches'),
-          NavigationDestination(icon: Icon(Icons.handshake_outlined), label: 'Proposals'),
+          NavigationDestination(
+            icon: Icon(Icons.inventory_2_outlined),
+            label: 'Listings',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.swap_horiz),
+            label: 'Matches',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.handshake_outlined),
+            label: 'Proposals',
+          ),
         ],
       ),
     );
