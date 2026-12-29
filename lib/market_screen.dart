@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'brand_widgets.dart';
 import 'listing.dart';
 import 'listing_store.dart';
+import 'match_card.dart';
 import 'proposals/proposal.dart';
 import 'proposals/proposal_preview_screen.dart';
 import 'proposals/proposal_repository.dart';
@@ -81,25 +82,28 @@ class _MarketScreenState extends State<MarketScreen> {
     if (mounted) await refresh();
   }
 
-  List<Widget> matches(List<Listing> rows) {
-    final trades = findTrades(rows, widget.store.userId).toList();
-    return [
-      if (trades.isEmpty)
-        const EmptyState(
-          icon: Icons.swap_horiz,
-          title: 'No matches yet',
-          message: 'Publish a listing or pull down to refresh.',
-        ),
-      for (final trade in trades)
-        Card(
-          child: ListTile(
-            title: Text(trade.length == 2 ? 'Direct exchange' : 'Three-person exchange'),
-            subtitle: Text('Give ${trade.first.item} · Receive ${trade.last.item}'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => preview(trade),
-          ),
-        ),
-    ];
+  Widget matches(List<Listing> rows) {
+    final trades = findTrades(rows, widget.store.userId);
+    return ListView.builder(
+      padding: const EdgeInsets.all(16),
+      physics: const AlwaysScrollableScrollPhysics(),
+      itemCount: trades.isEmpty ? 1 : trades.length,
+      itemBuilder: (context, index) {
+        if (trades.isEmpty) {
+          return const EmptyState(
+            icon: Icons.swap_horiz,
+            title: 'No matches yet',
+            message: 'Publish a listing or pull down to refresh.',
+          );
+        }
+        final trade = trades[index];
+        return MatchCard(
+          trade: trade,
+          currentUserId: widget.store.userId,
+          onReview: () => preview(trade),
+        );
+      },
+    );
   }
 
   List<Widget> listings(List<Listing> rows) {
@@ -155,14 +159,16 @@ class _MarketScreenState extends State<MarketScreen> {
             absorbing: busy,
             child: RefreshIndicator(
               onRefresh: refresh,
-              child: ListView(
-                padding: const EdgeInsets.all(16),
-                physics: const AlwaysScrollableScrollPhysics(),
-                children: [
-                  if (busy) const LinearProgressIndicator(),
-                  ...(widget.showMatches ? matches(rows) : listings(rows)),
-                ],
-              ),
+              child: widget.showMatches
+                  ? matches(rows)
+                  : ListView(
+                      padding: const EdgeInsets.all(16),
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      children: [
+                        if (busy) const LinearProgressIndicator(),
+                        ...listings(rows),
+                      ],
+                    ),
             ),
           );
         },

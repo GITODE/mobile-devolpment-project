@@ -1,0 +1,36 @@
+KAN-49 | 2026-12-26 | Flutter 3.50.3 | isolated local Supabase Auth, PostgREST 16.8, PostgreSQL 18.6
+flutter test --no-pub --reporter expanded tool/kan_49_test.dart
+00:00 +0: KAN-49 verifies live matches for every participant after refresh
+Shell: Initial | Ahmed | Ahmed Dina / Ahmed Mohamed Sara
+Shell: Initial | Mohamed | Mohamed Sara Ahmed
+Shell: Initial | Sara | Sara Ahmed Mohamed
+Shell: Initial | Dina | Dina Ahmed
+Shell: Initial | Mona | Mona Omar
+Shell: Initial | Omar | Omar Mona
+Shell: Initial | Noor | -
+Shell: Refresh | Ahmed | Ahmed Dina / Ahmed Mohamed Sara
+Shell: Refresh | Mohamed | Mohamed Sara Ahmed
+Shell: Refresh | Sara | Sara Ahmed Mohamed
+Shell: Refresh | Dina | Dina Ahmed
+Shell: Refresh | Mona | Mona Omar
+Shell: Refresh | Omar | Omar Mona
+Shell: Refresh | Noor | -
+Shell: Withdrawn | Ahmed | Ahmed Mohamed Sara
+Shell: Withdrawn | Mohamed | Mohamed Sara Ahmed
+Shell: Withdrawn | Sara | Sara Ahmed Mohamed
+Shell: Withdrawn | Dina | -
+Shell: Withdrawn | Mona | Mona Omar
+Shell: Withdrawn | Omar | Omar Mona
+Shell: Withdrawn | Noor | -
+Shell: Committed | Ahmed | Ahmed Mohamed Sara
+Shell: Committed | Mohamed | Mohamed Sara Ahmed
+Shell: Committed | Sara | Sara Ahmed Mohamed
+Shell: Committed | Dina | -
+Shell: Committed | Mona | -
+Shell: Committed | Omar | -
+Shell: Committed | Noor | -
+00:05 +1: All tests passed!
+
+Regular suite (last line)
+flutter test --no-pub --reporter expanded
+00:09 +42: All tests passed!
